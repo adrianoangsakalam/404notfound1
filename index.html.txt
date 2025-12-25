@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Sol 💖</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', cursive;
+  background: #fff0f5;
+  text-align: center;
+}
+
+section {
+  display: none;
+  padding: 40px 20px;
+}
+
+section.active {
+  display: block;
+}
+
+button {
+  padding: 12px 24px;
+  margin: 10px;
+  border-radius: 20px;
+  border: none;
+  background: pink;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.big {
+  font-size: 48px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 400px;
+  margin: auto;
+}
+
+.box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.back {
+  margin-top: 30px;
+}
+
+.hidden {
+  display: none;
+}
+
+.message {
+  max-width: 700px;
+  margin: 20px auto;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.heart {
+  font-size: 60px;
+  cursor: pointer;
+}
+
+#envelopeContainer {
+  position: relative;
+  display: inline-block;
+  width: 300px;
+  height: 200px;
+  margin: 20px auto;
+  background: url('envelope.png') no-repeat center/contain;
+}
+
+#envelopeHeart {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 50px;
+  cursor: pointer;
+}
+
+#envelopeMessage {
+  display: none;
+  margin-top: 20px;
+}
+.photos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+.photos img {
+  max-width: 150px;
+  border-radius: 10px;
+}
+.textRight {
+  max-width: 200px;
+  text-align: left;
+}
+</style>
+</head>
+<body>
+
+<!-- 404 Page -->
+<section id="page404" class="active">
+  <h1>404 Page not found</h1>
+  <button onclick="go('question')">Refresh</button>
+</section>
+
+<!-- Question Page -->
+<section id="question">
+  <h1 class="big">Hiiiiii Sol!</h1>
+  <p>Do you want to see your gift?</p>
+  <button onclick="go('menu')">Yes Luna</button>
+  <button onclick="go('no')">No thank you</button>
+</section>
+
+<!-- No Page -->
+<section id="no">
+  <div class="heart">💔</div>
+  <p>I promise you’ll love it :(</p>
+  <button onclick="go('question')">Try again</button>
+</section>
+
+<!-- Menu Page -->
+<section id="menu">
+  <h2>Choose one 💖</h2>
+  <div class="grid">
+    <div class="box" onclick="go('tulips')">🌷<br>Tulips</div>
+    <div class="box" onclick="go('photobooth')">📸<br>Photo Booth</div>
+    <div class="box" onclick="go('envelope')">💌<br>Envelope</div>
+    <div class="box" onclick="go('music')">🎵<br>Music</div>
+  </div>
+  <button class="back" onclick="go('question')">Back</button>
+</section>
+
+<!-- Tulips Page -->
+<section id="tulips">
+  <h1>🌷 Tulip Bouquet</h1>
+  <img src="tulip.jpg" alt="Bouquet" width="400" style="cursor:pointer;" onclick="showLove()">
+  <p id="loveText" class="hidden" style="font-size:28px;">🤍 I LOVE YOU TO THE MOON AND BACK! 🤍</p>
+  <p class="message">
+    Hello Sol! Happy 3rd Monthsaryyy Babyy sincee we’re not able to meet for a date nor I give you a bouquet of flower personally,
+    Instead I make this link with a Tulips bouquet for you! There’s one tulip that when you click it, it shows something special! HAPPPY MONTHSARY LOVEE!
+  </p>
+  <button class="back" onclick="go('menu')">Back</button>
+</section>
+
+<!-- Photo Booth Page -->
+<section id="photobooth">
+  <div class="photos">
+    <img src="photobooth1.jpg" alt="Photo booth 1">
+    <div class="textRight">
+      <img src="photobooth2.jpg" alt="Photo booth 2">
+      <p>Photo booth na ulit tayo pls</p>
+    </div>
+  </div>
+  <button class="back" onclick="go('menu')">Back</button>
+</section>
+
+<!-- Music Page -->
+<section id="music">
+  <img src="disc.jpg" alt="Disc" width="200">
+  <h2>Best Part (feat. H.E.R.)</h2>
+  <p class="message">
+    If love was a song, it would sound like Best Part, soft, honest, and full of warmth.
+    It’s the kind of melody that feels like home, where love isn’t loud or rushed,
+    just real and comforting, reminding us that sometimes the simplest moments are the most beautiful.
+  </p>
+  <button class="back" onclick="go('menu')">Back</button>
+</section>
+
+<!-- Envelope Page -->
+<section id="envelope">
+  <div id="envelopeContainer">
+    <div id="envelopeHeart" onclick="openEnvelope()">❤️</div>
+  </div>
+  <div id="envelopeMessage" class="message">
+    Happy 3rd Monthsary, my Mahal, Bubu, Love, Asawa, Baby, at Sol 💖<br><br>
+    Three months with you feels both short and forever at the same time. You made my days lighter,
+    my heart fuller, and my smile more automatic. You made me love going to the Photo Booths!
+    Kaya ngayon, lagi na akong naghahanap ng time para sa atin para makapag photobooth dates hehe,
+    kasi ang saya gumawa ng memories with you, one pose at a time dibaa📸✨<br><br>
+    Thank you so muchh, my loves, for every kulitan, gala, daldalan, hug, kiss, laplap—ay ano bayan 😅.
+    I promise to tolerate (and lowkey enjoy) your tampo, maldita moments, at mga away mo sakin,
+    kasi I like it para may lambingan tayo after.
+    I really love your ugali, your pagiging clingy, your tawa, your humor,
+    and especially I REALLY LOVE going to Photo Booths with you.
+    Here’s to more months, more lambing, more laughs, and more photobooth strips together.
+    I love you, always 💕
+  </div>
+  <button class="back" onclick="go('menu')">Back</button>
+</section>
+
+<script>
+function go(page){
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+}
+
+function showLove(){
+  document.getElementById('loveText').style.display = 'block';
+}
+
+function openEnvelope(){
+  // hide heart
+  document.getElementById('envelopeHeart').style.display = 'none';
+  // change envelope to "open" style
+  document.getElementById('envelopeContainer').style.background = "url('envelope_open.png') no-repeat center/contain";
+  // show message
+  document.getElementById('envelopeMessage').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
